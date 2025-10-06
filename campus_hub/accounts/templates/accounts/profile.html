@@ -1,0 +1,15 @@
+{% extends 'base.html' %}
+{% block content %}
+<div class="row">
+  <div class="col-md-3">
+    <img src="{{ profile.avatar.url }}" class="img-thumbnail" style="max-width:150px;">
+  </div>
+  <div class="col-md-9">
+    <h3>{{ profile.user.username }}'s Profile</h3>
+    <p><strong>Role:</strong> {{ profile.user.role }}</p>
+    <p><strong>Bio:</strong> {{ profile.bio }}</p>
+    <p><strong>Phone:</strong> {{ profile.phone }}</p>
+    <a href="{% url 'profile_edit' %}" class="btn btn-primary mt-2">Edit Profile</a>
+  </div>
+</div>
+{% endblock %}

@@ -3,6 +3,11 @@ from django.contrib.auth import login, logout
 from django.contrib import messages
 from django.contrib.auth.decorators import login_required
 from .forms import UserRegisterForm, UserLoginForm
+from .models import Profile
+from django.contrib.auth.mixins import LoginRequiredMixin
+from django.views.generic import DetailView, UpdateView
+from django.urls import reverse_lazy
+
 
 # Create your views here.
 def register_view(request):
@@ -40,3 +45,18 @@ def logout_view(request):
     messages.info(request, "You have been logged out.")
     return redirect('login')
 
+
+
+@login_required
+def profile_view(request):
+    profile = request.user.profile
+    return render(request, 'accounts/profile.html', {'profile': profile})
+
+class ProfileUpdateView(LoginRequiredMixin, UpdateView):
+    model = Profile
+    fields = ['bio', 'avatar', 'phone']
+    template_name = 'accounts/profile_edit.html'
+    success_url = reverse_lazy('profile')
+
+    def get_object(self):
+        return self.request.user.profile
